@@ -57,3 +57,27 @@
 //         return memo[remaining][i] = ways % MOD;
 //     }
 // }
+
+// Top Down approach 
+// class Solution {
+//     private static final int MOD = 1_000_000_007;
+
+//     public int countVowelPermutation(int n) {
+//         long[][] dp = new long[n][5];
+//         for (int v = 0; v < 5; v++) dp[0][v] = 1;
+
+//         for (int r = 1; r < n; r++) {
+//             dp[r][0] = dp[r-1][1] % MOD;                                    
+//             dp[r][1] = (dp[r-1][0] + dp[r-1][2]) % MOD;                     
+//             dp[r][2] = (dp[r-1][0] + dp[r-1][1] + dp[r-1][3] + dp[r-1][4]) % MOD;
+//             dp[r][3] = (dp[r-1][2] + dp[r-1][4]) % MOD;                     
+//             dp[r][4] = dp[r-1][0] % MOD;                                    
+//         }
+
+//         long total = 0;
+//         for (int v = 0; v < 5; v++) {
+//             total = (total + dp[n-1][v]) % MOD;
+//         }
+//         return (int) total;
+//     }
+// }
